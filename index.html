@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Which goose are you?</title>
-<meta name="claude:search" content="A personality quiz that tells you which of eight real goose species you would be. You answer twelve multiple-choice questions on music, fashion and personality, asked in a speech balloon by a running goose, then get your goose drawn in loose ink like a 1960s newspaper comic strip, your four trait scores and a true fact about the bird. Also known as a goose test, a bird personality test, or a BuzzFeed-style quiz.">
+<meta name="claude:search" content="A personality quiz that tells you which of eight real goose species you would be. You answer nine multiple-choice questions in English and Arabic, on music, sayings and goose fights, asked in a speech balloon by a running goose, then get your goose drawn in loose ink like a 1960s newspaper comic strip, your four trait scores and a true fact about the bird. Also known as a goose test, a bird personality test, or a BuzzFeed-style quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Patrick+Hand+SC&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Playpen+Sans+Arabic:wght@400&family=Patrick+Hand+SC&display=swap">
 <style>
 :root{color-scheme:light dark;--page:light-dark(#dba732,#2b2519);--text:light-dark(#1b1a17,#fff6dc);--mustard:#dba732;--paper:#fffdf4;--line:#1b1a17;--red:#e4603f;--teal:#78bab4;--blue:#abd3e4;--wob:255px 18px 225px 16px/16px 225px 18px 255px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--page);color:var(--text);font:20px/1.4 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--text);font:20px/1.4 "Patrick Hand","Playpen Sans Arabic","Comic Sans MS",cursive;overflow-x:clip}
 main{max-width:1080px;margin:auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 56px}
-h1,h2,h3{font-family:"Patrick Hand SC","Patrick Hand","Comic Sans MS",cursive;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;-webkit-text-stroke:.7px currentColor}
+h1,h2,h3{font-family:"Patrick Hand SC","Patrick Hand","Playpen Sans Arabic","Comic Sans MS",cursive;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;-webkit-text-stroke:.7px currentColor}
 h1{font-size:clamp(40px,7.4vw,68px)}h2{font-size:clamp(27px,4vw,36px)}h3{font-size:24px}
 p{margin:0}[hidden]{display:none!important}
 :focus-visible{outline:3px dashed var(--red);outline-offset:4px}h1:focus,h2:focus{outline:0}
@@ -35,9 +35,9 @@ button:hover{background:#ffe48f}
 #walker{position:absolute;bottom:2px;width:132px;transition:left .6s}.ask .tail{transition:left .6s}
 .step #walker svg{animation:w .16s 5 alternate ease-in-out}
 @keyframes w{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-7px) rotate(3deg)}}
-.count{font-size:18px}
+.count{font-size:18px}.ar{display:block;font-size:min(1.05em,6vw);line-height:1.6;text-align:start;margin-top:4px}
 #opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:18px 0}
-#opts button{text-align:left;padding:14px 24px;min-height:78px;line-height:1.25}
+#opts button{text-align:start;overflow-wrap:anywhere;padding:14px 24px;min-height:78px;line-height:1.25}
 #opts button[aria-pressed=true]{background:var(--teal)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0 22px}
 .cols p+h3,.cols p+p{margin-top:16px}
@@ -52,7 +52,7 @@ a{color:inherit}
 <main>
 <section id="start">
  <div class="panel top"><div><h1>Which goose are you?</h1>
-  <p>Twelve questions about your music, your clothes and your personality. One of these eight real geese is you.</p>
+  <p>Nine questions about music, sayings and how you’d handle a goose fight. One of these eight real geese is you.</p>
   <button class="go" id="begin">Find my goose</button></div>
   <div><div class="balloon say">Honk!<svg class="tail" style="right:22%" viewBox="0 0 34 36" aria-hidden="true"><path d="M2 2C6 14 14 26 30 34C24 22 22 12 23 2" fill="#fffdf4" stroke="#1b1a17" stroke-width="3.5" stroke-linejoin="round"/></svg></div><div id="hero"></div></div></div>
  <div class="strip" id="line"></div>
@@ -117,22 +117,19 @@ egypt:{n:'Egyptian goose',v:[1,-1,-1,-1],t:'The magnificent oddball',
  f:'Egyptian geese nest wherever they like, including church steeples and old aardvark burrows. One defended its nest by attacking a helicopter.',s:['All About Birds','https://allaboutbirds.org/guide/Egyptian_Goose/overview'],
  c:{b:'#c9a27a',w:'#8c4f30',r:'#dcc09b',k:'#dcc09b',h:'#e6d2b5',l:'#e58f94',g:'#e27d80'}}};
 const K=Object.keys(G);
-// Question: text, the two traits it measures, answers for ++ +- -+ --, topic
+// Question: text, the two traits it measures, answers for ++ +- -+ --, then the order to show them in
 const Q=[
-['There’s live music on Friday night. Where are you?',1,2,['At a festival abroad with everyone I know','At the local bar, where the whole room knows the words','Alone in a new town, watching a band I’ve never heard of','At home with a record on and the lights low'],'Music'],
-['What does your outfit say today?',0,3,['“I’m in charge.” I laid it out last night','“Go on, say something.” I threw it on in a minute','Nothing loud, but every piece goes with every other piece','“I was on top of the pile”'],'Fashion'],
-['Someone cuts the queue.',0,1,['“The line starts back there,” on behalf of all of us','I step right back in front of them','I share a look with a stranger, and now we’re friends','I let it go. I have headphones in anyway'],'Personality'],
-['How do you listen to music?',2,3,['One new album a week, logged and rated','On shuffle, in any language, from any decade','The same playlists for years, sorted by mood','Whatever was already playing is fine'],'Music'],
-['The party has a dress code.',1,3,['I organise matching outfits for the whole group','I borrow something from a friend on the way there','I plan one perfect look and tell nobody','There was a dress code?'],'Fashion'],
-['You’re offered a great job in a city you’ve never seen.',0,2,['I say yes while they’re still talking','I use the offer to get a raise where I am','I quietly look at flats there for three weeks','I kindly decline. My bakery is here'],'Personality'],
-['Where did your favourite clothes come from?',1,2,['Markets abroad, haggled over with friends','Swaps and hand-me-downs from people I love','A tiny shop I found while lost in some city','I’ve had them ten years. They know me'],'Fashion'],
-['Somebody puts on a terrible song at the party.',0,1,['I get the whole room to vote it off','I walk over and change it','I dance anyway, so nobody feels bad','I step outside until it’s over'],'Music'],
-['You feel like learning something.',2,3,['A new subject every year, and I finish the course','Four new hobbies, all half done','I get steadily better at the thing I’ve always done','I pick up the old guitar when the mood strikes'],'Personality'],
-['Would you ever change your look completely?',0,2,['I did it last month, and I’m about to do it again','No. This is my look, and people can adjust','I slip in something new each season and see who notices','If it’s soft and it fits, it stays'],'Fashion'],
-['You’re in a band. What’s your part?',1,3,['I run the rehearsals, the setlist and the group chat','Backing vocals, hugs, and forgetting the second verse','Solo act. Every note is rehearsed','I play when I feel like it, mostly for the cat'],'Music'],
-['A deadline is tomorrow.',0,3,['Mine’s done, so I’m chasing everyone else’s','I haven’t started. Pressure and I have an arrangement','I finished last week and quietly checked it twice','I’m silently hoping it moves'],'Personality']];
+['What’s your favorite saying:',0,1,['“yaaaaaaaaaaaaaaaaayyyy”','“حسبى الله و نعم الوكيل”','“إنا لله و إنا إليه راجعون”','“3ADY”'],[2,1,0,3]],
+['You got into a fight with another goose:',0,2,['Fly','You would fight','Run','Put on your Apple Vision Pro and then go on an 8.30 am meeting on Zoom which will expire in 40 minutes'],[1,0,2,3]],
+['Who’s Youssef’s favorite artist:',0,1,['Hamo Bika','Kanye West','Youssef himself','Frank Ocean'],[0,1,3,2]],
+['It’s a Thursday evening, you are ...',1,3,['Can we talk about the political and economic state of the world right now?','Going out like a normal person','Watching a documentary on the Arab Spring','Eating and sleeping'],[0,1,2,3]],
+['If you would describe yourself as a main figure, would you say:',0,3,['CLEOPATRA','El Shams','Zendaya','Amira Adeeb'],[0,1,2,3]],
+['Complete the following phrase:<span class="ar" dir="rtl" lang="ar">صاحبى يا صاحبى .... الناس</span>',1,3,['أبو','صاحب','عم','خال'],[0,1,2,3]],
+['If you would choose to live in one place for the rest of your life:',2,3,['West el balad, bas only if you can find a parking spot','An underground club in Berlin','The beanbag in the AUC VR Lab','Your old dorm room'],[2,1,0,3]],
+['You’re now the head of the metaverse, who are you picking as the prime minister:',1,2,['Youssef’s dog','Youssef','Badawy','يوسف'],[1,3,2,0]],
+// Counts double, on planning alone.
+['The million dollar question: “Utilize” or “Adapt”?',3,3,['Utilize','','','Adapt'],[0,3]]];
 const S=[[1,1],[1,-1],[-1,1],[-1,-1]];
-const ORD=[[0,1,2,3],[3,1,0,2],[2,0,3,1],[1,3,2,0],[2,3,1,0],[3,0,2,1],[1,2,0,3],[3,2,0,1],[0,3,1,2],[1,0,3,2],[2,1,3,0],[0,2,3,1]];
 // Pose per goose: neck (fwd/up), legs, raised wing, open beak, eye, tilt, and what it says on the result.
 const P={
 canada:{legs:'run',wing:1,open:1,eye:'mad',say:'Honk! My bench!'},
@@ -184,13 +181,13 @@ function goose(k,label){
  ${ink(sil)}<path d="${wing}" fill="${c.w}"/>${W2}${slats}${ink(wingInk)}${hd(eye)}</g></svg>`}
 const totals=a=>{const s=[0,0,0,0],m=[0,0,0,0];Q.forEach((q,i)=>{const o=S[a[i]],w=1+i*.013;[q[1],q[2]].forEach((t,j)=>{s[t]+=o[j]*w;m[t]+=w})});return s.map((x,i)=>x/m[i])};
 const rank=a=>{const s=totals(a);return K.map(k=>[k,G[k].v.reduce((n,v,i)=>n+v*s[i],0)]).sort((x,y)=>y[1]-x[1]).map(x=>x[0])};
-let st={q:2,view:'start',i:0,a:[],look:null};
+let st={q:4,view:'start',i:0,a:[],look:null};
 window.claude?.hot?.snapshot?.(()=>st);
 function draw(focus){
  for(const v of['start','quiz','result'])$(v).hidden=v!==st.view;
  if(st.view==='quiz'){
-  const q=Q[st.i];$('count').textContent=`Question ${st.i+1} of ${Q.length}: ${q[4].toLowerCase()}`;$('q').textContent=q[0];
-  $('opts').innerHTML=ORD[st.i].map(o=>`<button data-o="${o}" aria-pressed="${st.a[st.i]===o}">${q[3][o]}</button>`).join('');
+  const q=Q[st.i];$('count').textContent=`Question ${st.i+1} of ${Q.length}`;$('q').innerHTML=q[0];
+  $('opts').innerHTML=q[4].map(o=>`<button dir="auto" data-o="${o}" aria-pressed="${st.a[st.i]===o}">${q[3][o]}</button>`).join('');
   const f=st.i/(Q.length-1),el=$('track');$('walker').style.left=`calc((100% - 132px)*${f})`;$('tail').style.left=`calc(66px + (100% - 146px)*${f})`;
   el.classList.remove('step');void el.offsetWidth;el.classList.add('step');
   if(focus)$('q').focus({preventScroll:true})}
@@ -206,15 +203,15 @@ function draw(focus){
   $('said').textContent='';if(focus)$('name').focus({preventScroll:true})}
  if(focus)scrollTo(0,0)}
 $('line').innerHTML=K.map(k=>`<div>${goose(k)}${G[k].n}</div>`).join('');$('hero').innerHTML=goose('baby','A white goose running flat out, honking');$('walker').innerHTML=goose('baby');
-const start=()=>{st={q:2,view:'quiz',i:0,a:[],look:null};draw(1)};
+const start=()=>{st={q:4,view:'quiz',i:0,a:[],look:null};draw(1)};
 $('begin').onclick=$('again').onclick=start;
 const pick=o=>{st.a[st.i]=o;if(st.i<Q.length-1)st.i++;else st.view='result';draw(1)};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.o)};
 $('back').onclick=()=>{if(st.i)st.i--;else st.view='start';draw(1)};
 $('flock').onclick=e=>{const b=e.target.closest('button');if(b){st.look=b.dataset.k;draw(1)}};
-addEventListener('keydown',e=>{if(st.view==='quiz'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&'1234'.includes(e.key)&&e.key)pick(ORD[st.i][e.key-1])});
+addEventListener('keydown',e=>{if(st.view==='quiz'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const o=Q[st.i][4][e.key-1];if(o!==undefined)pick(o)}});
 $('copy').onclick=async()=>{const g=G[rank(st.a)[0]],t=`I took a goose quiz and I am the ${g.n}: ${g.t.toLowerCase()}.`;
  try{await navigator.clipboard.writeText(t);$('said').textContent='Copied.'}catch{$('said').textContent=t}};
-const boot=d=>{if(d?.q===2)st=d;draw()};
+const boot=d=>{if(d?.q===4)st=d;draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }</script></body></html>

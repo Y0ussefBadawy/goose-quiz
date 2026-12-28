@@ -1,6 +1,6 @@
 # Which goose are you?
 
-A twelve-question personality quiz about music, fashion and personality that matches you to one of eight real geese.
+A nine-question personality quiz, in English and Arabic, that matches you to one of eight real geese.
 
 **Take it here:** https://y0ussefbadawy.github.io/goose-quiz/
 
